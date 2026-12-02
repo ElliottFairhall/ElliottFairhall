@@ -1,6 +1,6 @@
 # ElliottFairhall profile repository - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 8a9bd36d4*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -18,17 +18,9 @@ handling by him), and debugs, tests and uses the project for learning and develo
 
 ## 3. Architecture at a glance
 
-```mermaid
-graph LR
-    S["GitHub Actions schedule - cron, daily"] -->|runs| P["update_readme.py - Python, requests, feedparser"]
-    P -->|checks with HEAD| M["Medium RSS feed - HTTPS"]
-    P -->|checks with HEAD| D["Data Flakes RSS feed - HTTPS"]
-    P -->|parses five newest entries from| M
-    P -->|parses five newest entries from| D
-    P -->|rewrites marked block in| R["README.md - Markdown"]
-    S -->|commits and pushes| G["Git repository - GitHub"]
-    G -->|renders| H["Profile page - GitHub"]
-```
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
+
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 - The schedule triggers the script; the script reads two feeds and rewrites one block; the workflow commits the result.
 
