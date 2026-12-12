@@ -13,6 +13,8 @@ ______________________________________________________________________
 **Data Flakes** is my corner of the internet for sharing insights on **Snowflake**, **Azure**, **ETL/ELT**, and
 **Python**. It's a mix of portfolio, blog, and learning space for the modern data stack.
 
+[Visit the website](https://www.data-flakes.dev/) · [Browse the projects](https://www.data-flakes.dev/projects/)
+
 ______________________________________________________________________
 
 ### 💼 Professional Journey
@@ -75,7 +77,7 @@ ______________________________________________________________________
 ### 📫 Connect with Me
 
 <p align="left">
-  <a href="https://www.linkedin.com/in/elliott-fairhall-mih-666945105/" target="_blank">
+  <a href="https://www.linkedin.com/in/elliottfairhall/" target="_blank">
     <img src="https://img.shields.io/badge/-LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
   <a href="https://x.com/FairhallElliott" target="_blank">
