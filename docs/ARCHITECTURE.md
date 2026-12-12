@@ -1,13 +1,14 @@
 # ElliottFairhall profile repository - Architecture and design rationale
 
-*Last updated: 2026-12-02 · commit c2f7a6232*
+*Last updated: 2026-12-12 · commit e81162e45*
 
 ## 1. Purpose and scope
 
 This is the GitHub profile repository: its `README.md` is shown on the owner's GitHub profile page. Most of it is
 hand-written. One section, between the markers `<!-- BLOG-POST-LIST:START -->` and `<!-- BLOG-POST-LIST:END -->`, is
 rewritten automatically with the latest posts from two RSS feeds by `update_readme.py`, run daily by a GitHub Actions
-workflow. It is a small automation for a personal page, not a general feed aggregator.
+workflow in the monorepo that this repository is copied from. It is a small automation for a personal page, not a
+general feed aggregator.
 
 ## 2. How this project was built
 
@@ -26,24 +27,25 @@ Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-gla
 
 ## 4. Components
 
-| Component       | Responsibility                                                     | Key files                             | Depends on               |
-| --------------- | ------------------------------------------------------------------ | ------------------------------------- | ------------------------ |
-| Profile content | Hand-written introduction, skills, links                           | `README.md`                           | None                     |
-| Updater script  | Fetch two feeds, format five links each, replace the marked block  | `update_readme.py`                    | `requests`, `feedparser` |
-| Workflow        | Schedule, manual run, install dependencies, run, commit if changed | `.github/workflows/update-readme.yml` | GitHub Actions, `git`    |
+| Component       | Responsibility                                                     | Key files                           | Depends on               |
+| --------------- | ------------------------------------------------------------------ | ----------------------------------- | ------------------------ |
+| Profile content | Hand-written introduction, skills, links                           | `README.md`                         | None                     |
+| Updater script  | Fetch two feeds, format five links each, replace the marked block  | `update_readme.py`                  | `requests`, `feedparser` |
+| Workflow        | Schedule, manual run, install dependencies, run, commit if changed | Monorepo workflow (not copied here) | GitHub Actions, `git`    |
 
 ## 5. Data and control flow
 
 **Inputs:** two feed URLs held as constants (a Medium author feed and the Data Flakes `rss.xml`), `MAX_POSTS = 5`, and
 the marker comments in the README.
 
-1. The workflow runs at 00:00 UTC daily, on manual dispatch, or on a push that touches `README.md`.
+1. The workflow is scheduled daily and can also be run by hand.
 2. For each feed the script sends a HEAD request (10 second timeout, browser-style User-Agent). Only HTTP 200 counts as
    reachable.
 3. Reachable feeds are parsed with `feedparser`; the five newest entries become `- [title](link)` lines.
 4. If at least one feed returned posts, the script replaces everything between the markers, with a heading per feed, and
    writes the file only if the content changed.
-5. The workflow commits `README.md` as the GitHub Actions bot if there is a diff and pushes.
+5. If there is a diff, the workflow commits `README.md` as the GitHub Actions bot and starts the sync that copies it
+   here.
 
 **State** lives only in the README. **Failure behaviour:** every error is logged and swallowed; the script always exits
 0\.
@@ -94,17 +96,15 @@ the marker comments in the README.
 - **Alternative not taken:** the featured feed.
 - **Evidence:** documented in the script header.
 
-### GitHub Actions on a schedule, committing from the workflow
+### GitHub Actions on a schedule, run from the monorepo
 
-- **Why:** it is free for a public repository, needs no server, and uses the bot identity so history stays separate from
-  hand edits. A daily run is frequent enough for a weekly blog.
-- **Gave up:** no failure notification (the job succeeds even if no feed worked); no declared token permissions in the
-  workflow (TODO: verify the repository default allows pushes). The workflow's name says "Medium Posts" although it
-  covers both feeds. GitHub also pauses scheduled workflows in repositories with no recent activity, which would apply
-  if the page went quiet.
-- **Alternative not taken:** run on the owner's machine or a self-hosted runner (the monorepo history shows a runner was
-  set up for other work), or a Pull Request flow for review.
-- **Evidence:** the workflow file; the choice of schedule over alternatives is inferred.
+- **Why:** this repository is a copy of a folder in a monorepo. When the job committed here, the next sync found a
+  change it did not know about and refused to overwrite it. Running it in the monorepo leaves one place that writes.
+- **Gave up:** this repository no longer updates itself, and a job that fails to start the sync leaves it stale until
+  the next sync.
+- **Alternative not taken:** teaching the sync to accept changes to the marked block, which adds special handling to
+  code shared by every project.
+- **Evidence:** the sync failure of 2026-12-12 and the workflow file in the monorepo.
 
 ### Plain dependencies installed at run time
 
