@@ -2,7 +2,7 @@
 
 > Architecture and design rationale: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-### Data Engineer & Snowflake Specialist
+### Associate Solution Architect
 
 > **Transforming complexity into clarity, turning data into outcomes that matter with Snowflake and Azure.**
 
