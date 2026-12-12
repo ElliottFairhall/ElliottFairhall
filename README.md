@@ -17,8 +17,8 @@ ______________________________________________________________________
 
 ### 💼 Professional Journey
 
-I'm a Data Engineer at **Karasu** (Official Snowflake Service partner). My background in retail and hospitality
-leadership uniquely informs my methodical approach to technical operations and management.
+I'm an Associate Solution Architect at **Clekt** (Official Snowflake Service partner). My background in retail and
+hospitality leadership uniquely informs my methodical approach to technical operations and management.
 
 - **Focus**: Snowflake, Azure, Python, SQL, dbt
 - **Experience**: 15+ years of leadership and technical expertise
