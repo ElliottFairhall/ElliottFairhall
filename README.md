@@ -65,11 +65,11 @@ ______________________________________________________________________
 - [Ikigai: The Best Thing You Will Learn Today](https://medium.com/@ElliottFairhall/ikigai-the-best-thing-you-will-learn-today-d18f2f8ce34a?source=rss-9309b94bc54a------2)
 
 ### Latest Data Flakes Posts
-- [The EU AI Act Just Got a Reprieve: What the Digital Omnibus Actually Changes](https://data-flakes.dev/blog/eu-ai-act-digital-omnibus-2026)
-- [The EU AI Act in 2026: What Data and Engineering Teams Must Know](https://data-flakes.dev/blog/eu-ai-act-compliance-guide-2026)
-- [Anthropic Academy: Free AI Courses for Individuals and Teams](https://data-flakes.dev/blog/anthropic-academy-ai-courses)
-- [AWS Secrets Manager Managed External Secrets: Automatic Credential Rotation for Snowflake](https://data-flakes.dev/blog/aws-secrets-manager-external-secrets-snowflake)
-- [Cloudflare Enters the Data Platform Wars: R2, Pipelines, and Zero Egress](https://data-flakes.dev/blog/cloudflare-data-platform-zero-egress)
+- [Dynamic Tables: AUTO Now Resolves to ADAPTIVE](https://data-flakes.dev/blog/dynamic-tables-auto-refresh-mode-now-adaptive)
+- [AWS re:Invent 2026: Athena on DuckDB, Aurora to Iceberg and Context for Agents](https://data-flakes.dev/blog/aws-reinvent-2026-data-engineers)
+- [Dynamic Tables with dbt: Declarative Pipelines in Git](https://data-flakes.dev/blog/dynamic-tables-with-dbt)
+- [Microsoft Ignite 2026: What Data Engineers Should Take From It](https://data-flakes.dev/blog/microsoft-ignite-2026-data-engineers)
+- [Cross-Account Iceberg with Horizon Catalog: Sharing Tables Without Sharing Secrets](https://data-flakes.dev/blog/cross-account-iceberg-horizon-catalog)
 <!-- BLOG-POST-LIST:END -->
 
 ______________________________________________________________________
